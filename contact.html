@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legaciess</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div class="container top-flex">
+        <span>📧 Email: info@Legaciess.id</span>
+        <span>🕒 Senin - Jumat: 08:00 - 21:00</span>
+        <span>📍 Indonesia</span>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="container header-flex">
+        <div class="logo-text">
+            <a href="index.html">Legaciess</a>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="profile.html">Profile</a>
+            <a href="services.html">Services</a>
+            <a href="product.html">Product</a>
+            <a href="news.html">News</a>
+            <a href="contact.html" class="active">Contact Us</a>
+        </nav>
+    </div>
+</header>
+
+<!-- CONTACT CONTENT -->
+<section class="contact">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p>Hubungi kami untuk kolaborasi, kemitraan, atau informasi lebih lanjut.</p>
+
+        <form class="contact-form" onsubmit="sendToInstagram(event)">
+            <input type="text" id="name" placeholder="Nama Lengkap" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <textarea id="message" placeholder="Pesan Anda" rows="5" required></textarea>
+            <button type="submit" class="btn-primary">Kirim Pesan</button>
+        </form>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-grid">
+        <div class="footer-col">
+            <h4>Tentang Kami</h4>
+            <p>
+                <strong>Legaciess</strong> adalah platform keberlanjutan berbasis teknologi
+                yang mengajak mahasiswa menukar limbah plastik menjadi poin
+                bernilai ekonomi.
+            </p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Hubungi Kami</h4>
+            <ul>
+                <li>📧 info@legatumterra.id</li>
+                <li>📞 +62 812-3456-7890</li>
+                <li>🕒 Senin – Jumat: 08.00 – 21.00</li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Kantor</h4>
+            <p>
+                Jl. Pendidikan No. 10<br>
+                Indonesia<br>
+                12345
+            </p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Ikuti Kami</h4>
+            <ul class="social-links">
+                <li><a href="#" target="_blank">📷 Instagram</a></li>
+                <li><a href="#" target="_blank">▶️ YouTube</a></li>
+                <li><a href="#" target="_blank">📘 Facebook</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Legaciess. All Rights Reserved.
+    </div>
+</footer>
+
+<script>
+function sendToInstagram(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const message = document.getElementById("message").value;
+
+    const text =
+`Halo Legaciess 👋
+
+Nama: ${name}
+Email: ${email}
+
+Pesan:
+${message}`;
+
+    // Copy ke clipboard
+    navigator.clipboard.writeText(text).then(() => {
+        alert("Pesan sudah disalin. Silakan paste di DM Instagram 😊");
+
+        // Buka Instagram
+        window.open("https://www.instagram.com/tantriarum._/", "_blank");
+    }).catch(() => {
+        alert("Gagal menyalin pesan. Silakan copy manual.");
+    });
+}
+</script>
+
+
+</body>
+</html>
